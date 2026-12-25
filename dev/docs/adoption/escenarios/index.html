@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -53,7 +53,7 @@
       
     
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2139,7 +2139,7 @@
 <p>Uso: handoff completo <code>Specification → Architecture → domain-application → frontend ↘ testing-review ↗</code>. Activa la fusión documentada en <a href="../../architecture/adr/ADR-001-fusion-domain-application/">ADR-001</a>.</p>
 <p><code>domain</code> y <code>application</code> aparecen en <code>stubs</code> y a la vez como miembros de la fusión: no se activan por separado, solo a través de <code>domain-application</code>. Tenerlos en <code>agents.active</code> junto con la fusión incumple el <a href="../../../agents/domain-application-agent/#restricciones">contrato</a>.</p>
 <h2 id="validación">Validación<a class="headerlink" href="#validación" title="Permanent link">&para;</a></h2>
-<p>Los dos escenarios se validan en el CI del pack con la composite action <code>validate-sdaf</code> del core (schema + invariantes, I4 en modo estricto), fijada a un SHA de <code>main</code> del core hasta que exista el tag <code>v0.6.0</code>. En local, con un checkout del core al lado, también contra el manifiesto del pack:</p>
+<p>Los dos escenarios se validan en el CI del pack con la composite action <code>validate-sdaf</code> del core <code>v0.6.0</code> (schema + invariantes, I4 en modo estricto) y contra el manifiesto del pack. En local, con un checkout del core al lado:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">python</span> <span class="p">../</span><span class="n">sdaf-core</span><span class="p">/</span><span class="n">scripts</span><span class="p">/</span><span class="n">validate-pack</span><span class="p">.</span><span class="n">py</span> <span class="n">sdaf-pack</span><span class="p">.</span><span class="n">yaml</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">python</span> <span class="p">../</span><span class="n">sdaf-core</span><span class="p">/</span><span class="n">scripts</span><span class="p">/</span><span class="n">validate-config</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-strict-i4</span> <span class="p">-</span><span class="n">-consumer-root</span> <span class="p">.</span> <span class="p">-</span><span class="n">-pack-manifest</span> <span class="n">sdaf-pack</span><span class="p">.</span><span class="n">yaml</span> <span class="n">examples</span><span class="p">/</span><span class="n">01-pack-only</span><span class="p">.</span><span class="n">yaml</span> <span class="n">examples</span><span class="p">/</span><span class="n">02-pack-frontend</span><span class="p">.</span><span class="n">yaml</span>
 </code></pre></div>
