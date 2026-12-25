@@ -2,6 +2,20 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/). El semver del pack vive en [`pack.yaml`](pack.yaml). Las entradas publicadas no se reescriben; desde 0.3.0 las fechas nuevas llevan hora y zona (sdaf-core H13 §9).
 
+## [Unreleased]
+
+Cierra lo que 0.4.0 dejó pendiente del tag `v0.6.0` de sdaf-core. Sin cambio de compat ni de norma en contratos, prompts, skills y playbooks.
+
+### Changed
+
+- CI `validate.yml`: la action `validate-sdaf` deja el SHA provisional `60e9e5b` y el validador de worklog deja `v0.4.2`; ambos quedan fijados a sdaf-core `v0.6.0` (`cfb4f59`).
+- CONTRIBUTING, escenarios y uso local: se retiran las notas provisionales sobre el tag `v0.6.0`.
+
+### Added
+
+- CI `validate.yml`: `sdaf-pack.yaml` se valida con `validate-pack.py`, y `examples/` contra el manifiesto con `validate-config.py --pack-manifest`.
+- `.atl/` (índice local de skills) en `.gitignore` y fuera del recorrido de `check-md-links.ps1`.
+
 ## [0.4.0] — 2026-11-09T19:36+01:00
 
 Compatibilidad con sdaf-core 0.6.x y manifiesto `sdaf-pack.yaml`. Trazabilidad: [worklog](worklogs/INIT-compat-core-0.6/Iteration-001.md).

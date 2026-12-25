@@ -44,7 +44,7 @@ Commits con prefijo (`feat:`, `fix:`, `docs:`, `chore:`) y prosa en castellano.
 
 ## Worklog
 
-Cambio material (contrato, skill, playbook, prompt o ADR del pack): worklog en `worklogs/<PBI>/Iteration-NNN.md` con el frontmatter de `templates/worklog.md` del core `v0.4.2`. `commit`, `pr` y `sha` quedan en `null` si aún no existen. Typos y enlaces: no obligatorio.
+Cambio material (contrato, skill, playbook, prompt o ADR del pack): worklog en `worklogs/<PBI>/Iteration-NNN.md` con el frontmatter de `templates/worklog.md` del core `v0.6.0`. `commit`, `pr` y `sha` quedan en `null` si aún no existen. Typos y enlaces: no obligatorio.
 
 ## Checks
 
@@ -56,7 +56,8 @@ Los mismos que el CI, en local: ver [uso local](docs/uso-local.md#checks-del-ci-
 | `check-history-append-only.py` | Fila de historial o sección del CHANGELOG borrada o reescrita |
 | `check-md-links.ps1 -StrictAnchors -StrictOrphans` | Enlace, ancla (GitHub y MkDocs) o página huérfana |
 | `validate-sdaf` (action del core) | `examples/` fuera del schema o de las invariantes |
-| `validate-pack.py` (core) | `sdaf-pack.yaml` fuera del schema del manifiesto. Hoy se ejecuta a mano; el paso de CI se añade cuando exista el tag `v0.6.0` del core |
+| `validate-pack.py` (core) | `sdaf-pack.yaml` fuera del schema del manifiesto |
+| `validate-config.py --pack-manifest` (core) | `examples/` que no cuadran con `sdaf-pack.yaml`: rango `core`, colisiones o I4 |
 | `validate-worklog.py` (core) | Worklog con frontmatter inválido |
 | markdownlint | Fences sin lenguaje (MD040) y enlaces vacíos (MD042) |
 | `mkdocs build --strict` | Nav, enlaces o snippets rotos en el sitio |

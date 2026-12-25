@@ -1,7 +1,7 @@
 name: validate
 
 # Acciones fijadas por SHA (comentario = versión); dependabot propone subidas.
-# sdaf-core fijado a v0.4.2 (581d4ee), la línea de compat de pack.yaml.
+# sdaf-core fijado a v0.6.0 (cfb4f59), la línea de compat de pack.yaml.
 
 on:
   push:
@@ -43,20 +43,23 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      # Pin provisional: SHA de main de sdaf-core (60e9e5b), no un tag. El schema
-      # de v0.5.3 no conoce stack.packs; se vuelve a un tag cuando exista v0.6.0.
       - name: examples/ contra schema e invariantes de sdaf-core (I4 estricto)
-        uses: Cyberdine-Systems-Corporation/sdaf-core/.github/actions/validate-sdaf@60e9e5bc2a7b5384af9827f1a1f4af4436564037 # main de sdaf-core (provisional hasta v0.6.0)
+        uses: Cyberdine-Systems-Corporation/sdaf-core/.github/actions/validate-sdaf@cfb4f591b720b53d2182014124c4c3fbbd109db5 # v0.6.0
         with:
           config-paths: examples/*.yaml
           check-worklog: "false"
           strict-i4: "true"
-      - name: Checkout de sdaf-core v0.4.2 (validador de worklog)
+      - name: Checkout de sdaf-core v0.6.0 (validadores de manifiesto y worklog)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Cyberdine-Systems-Corporation/sdaf-core
-          ref: 581d4ee2d6f7a396d48951bb1f560a426c07307c # v0.4.2
+          ref: cfb4f591b720b53d2182014124c4c3fbbd109db5 # v0.6.0
           path: .sdaf-core
+      - name: Manifiesto sdaf-pack.yaml contra el schema del core
+        run: python .sdaf-core/scripts/validate-pack.py sdaf-pack.yaml
+      # La action no admite --pack-manifest: el cruce con el manifiesto va aparte.
+      - name: examples/ contra el manifiesto del pack (rango core, colisiones e I4)
+        run: python .sdaf-core/scripts/validate-config.py --strict-i4 --consumer-root . --pack-manifest sdaf-pack.yaml examples/*.yaml
       - name: Validar worklogs del pack con el schema del core
         shell: bash
         run: |

@@ -34,7 +34,7 @@ Uso: handoff completo `Specification → Architecture → domain-application →
 
 ## Validación
 
-Los dos escenarios se validan en el CI del pack con la composite action `validate-sdaf` del core (schema + invariantes, I4 en modo estricto), fijada a un SHA de `main` del core hasta que exista el tag `v0.6.0`. En local, con un checkout del core al lado, también contra el manifiesto del pack:
+Los dos escenarios se validan en el CI del pack con la composite action `validate-sdaf` del core `v0.6.0` (schema + invariantes, I4 en modo estricto) y contra el manifiesto del pack. En local, con un checkout del core al lado:
 
 ```powershell
 python ../sdaf-core/scripts/validate-pack.py sdaf-pack.yaml

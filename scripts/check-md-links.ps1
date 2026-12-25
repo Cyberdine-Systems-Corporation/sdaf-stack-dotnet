@@ -10,7 +10,7 @@
   paginas. Por defecto es aviso; -StrictAnchors lo convierte en error.
   Huerfanos (.md sin enlaces entrantes desde otro .md): aviso por defecto;
   -StrictOrphans lo convierte en error. README.md raiz y .github/ se omiten.
-  Ignora http(s), mailto y ftp. No recorre .git, .venv, site, mkdocs/ (tooling;
+  Ignora http(s), mailto y ftp. No recorre .git, .atl, .venv, site, mkdocs/ (tooling;
   mkdocs.yml lo excluye del sitio) ni .sdaf-core (checkout del core en CI).
 
 .EXAMPLE
@@ -32,7 +32,7 @@ if ([string]::IsNullOrWhiteSpace($Root)) {
 $Root = $Root.TrimEnd('\', '/')
 $failCount = 0
 $warnCount = 0
-$skipDirs = '[\\/](\.git|\.venv|venv|site|node_modules|\.sdaf-core)[\\/]'
+$skipDirs = '[\\/](\.git|\.atl|\.venv|venv|site|node_modules|\.sdaf-core)[\\/]'
 $mdFiles = Get-ChildItem -Path $Root -Filter '*.md' -Recurse -File |
     Where-Object {
         $rel = $_.FullName.Substring($Root.Length)
